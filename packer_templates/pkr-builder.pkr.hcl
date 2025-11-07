@@ -59,9 +59,14 @@ locals {
                   "${path.root}/scripts/fedora/install-supporting-packages_fedora.sh",
                   "${path.root}/scripts/fedora/real-tmp_fedora.sh",
                   "${path.root}/scripts/fedora/cleanup_dnf.sh",
-                  ] : [
-                  "${path.root}/scripts/rhel/cleanup_dnf.sh"
-                ]
+                  ] : (
+                  var.os_name == "rockylinux" ? [
+                    "${path.root}/scripts/rockylinux/networking_rockylinux.sh",
+                    "${path.root}/scripts/rhel/cleanup_dnf.sh"
+                    ] : [
+                    "${path.root}/scripts/rhel/cleanup_dnf.sh"
+                  ]
+                )
               )
             )
           )
