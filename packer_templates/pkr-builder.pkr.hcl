@@ -8,6 +8,8 @@ locals {
     "${path.root}/scripts/_common/guest_tools_parallels.sh",
     "${path.root}/scripts/_common/guest_tools_qemu.sh",
   ]
+  product_scripts = var.product_name == null ? [ "${path.root}/scripts/empty.sh" ] :  [ "${path.root}/scripts/${var.product_name}.sh" ]
+
   scripts = var.scripts == null ? (
     var.is_windows ? [
       "${path.root}/scripts/windows/configure-power.ps1",
@@ -157,6 +159,15 @@ build {
     expect_disconnect = true
     pause_before      = "10s"
     scripts           = local.scripts
+    except            = var.is_windows ? local.source_names : null
+  }
+  # Run Product specific scripts
+  provisioner "shell" {
+    environment_vars  = local.nix_environment_vars
+    execute_command   = local.nix_execute_command
+    expect_disconnect = true
+    pause_before      = "10s"
+    scripts           = local.product_scripts
     except            = var.is_windows ? local.source_names : null
   }
   # Run minimize script

@@ -593,3 +593,8 @@ variable "scripts" {
   type    = list(string)
   default = null
 }
+
+variable "product_name" {
+  type = string
+  default = null
+}
